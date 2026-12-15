@@ -10,12 +10,6 @@ This project cleans and analyses a global tech workforce reduction dataset (`202
 * **Top Countries:** **United States (`256,559`)**, **India (`35,993`)**, **Netherlands (`17,220`)**, **Sweden (`11,264`)**, and **Brazil (`10,391`)**.
 * **Top Industries & Funding Stage:** **Consumer (`45,182`)** and **Retail (`43,613`)** saw the largest cuts, followed by **Transportation (`33,748`)** and **Finance (`28,344`)**. By stage, **Post-IPO** companies accounted for **204,132** layoffs (more than half of the dataset).
 
-## Key Analytical Takeaways & Recommendations
-
-1. **Track Monthly Layoff Velocity Instead of Raw Annual Totals:** Because 2023 data stops on March 6, comparing annual sums directly understates the early-2023 wave. Monthly rolling totals show that 9 weeks of 2023 already reached 78% of all 2022 layoffs.
-2. **Separate Post-IPO Restructurings from Startup Shutdowns:** Raw headcount totals are dominated by mega-cap Post-IPO firms (204,132 layoffs), while 116 smaller companies shut down completely (`percentage_laid_off = 1`). Reporting both views together avoids hiding early-stage failure risk.
-3. **Add Total Headcount in Future Tracking:** Capturing company headcount (or deriving estimated pre-layoff headcount via `total_laid_off / percentage_laid_off` where both exist) makes cross-company comparisons much fairer than raw layoff counts alone.
-
 ## Data Cleaning Audit (`2,361` -> `1,995` Rows)
 
 All cleaning steps live in [`sql/data_cleaning.sql`](sql/data_cleaning.sql) and run against staging copies (`layoffs_staging` -> `layoffs_staging2`) so the raw `layoffs` table stays untouched:
